@@ -24,6 +24,15 @@ jobs:
             r=requests.get('https://api.appstoreconnect.apple.com/v1/apps?limit=5',headers={'Authorization':'Bearer '+tok})
             print('Apple API cevabi:',r.status_code)
             if r.ok: print('Uygulamalar:',[a['attributes']['bundleId'] for a in r.json()['data']])
+            if r.ok:
+              H={'Authorization':'Bearer '+tok}
+              b=requests.get('https://api.appstoreconnect.apple.com/v1/builds?sort=-uploadedDate&limit=6&include=betaGroups,buildBetaDetail',headers=H).json()
+              for x in b.get('data',[]):
+                at=x['attributes'];print('BUILD',at.get('version'),at.get('processingState'),at.get('uploadedDate'),'expired' if at.get('expired') else '','gruplar:',len(x.get('relationships',{}).get('betaGroups',{}).get('data',[]) or []))
+              for inc in b.get('included',[]):
+                if inc['type']=='buildBetaDetails':print('BETA',inc['id'][:8],inc['attributes'].get('internalBuildState'))
+              g=requests.get('https://api.appstoreconnect.apple.com/v1/betaGroups?limit=10',headers=H).json()
+              for x in g.get('data',[]):print('GRUP',x['attributes'].get('name'),'ic' if x['attributes'].get('isInternalGroup') else 'dis','otomatik:',x['attributes'].get('hasAccessToAllBuilds'))
             else: print(r.json().get('errors',[{}])[0].get('detail'))
           except Exception as e: print('Anahtar okunamadi:',type(e).__name__)
           PY
