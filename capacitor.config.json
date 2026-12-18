@@ -1,0 +1,18 @@
+{
+  "appId": "com.yaylacigames.copstik",
+  "appName": "Çöpstik",
+  "webDir": "www",
+  "backgroundColor": "#0c0716",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SocialLogin": {
+      "providers": { "google": true, "apple": true, "facebook": false, "twitter": false },
+      "logLevel": 1
+    }
+  }
+}
