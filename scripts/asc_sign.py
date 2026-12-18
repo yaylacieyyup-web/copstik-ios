@@ -62,7 +62,9 @@ def setup():
     pem = os.path.join(TMP, 'dist.pem')
     sh('openssl', 'x509', '-inform', 'DER', '-in', cer, '-out', pem)
     p12 = os.path.join(TMP, 'dist.p12')
-    sh('openssl', 'pkcs12', '-export', '-legacy', '-inkey', keyp, '-in', pem, '-out', p12, '-passout', 'pass:' + KCPW)
+    base = ['openssl', 'pkcs12', '-export', '-inkey', keyp, '-in', pem, '-out', p12, '-passout', 'pass:' + KCPW]
+    if subprocess.run(base[:3] + ['-legacy'] + base[3:], capture_output=True).returncode != 0:
+        sh(*base)
     subprocess.run(['security', 'delete-keychain', KC], capture_output=True)
     sh('security', 'create-keychain', '-p', KCPW, KC)
     sh('security', 'set-keychain-settings', '-lut', '21600', KC)
