@@ -672,8 +672,11 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 let SK={};
 function wantDpr(){return LOWG()?1:Math.min(2,window.devicePixelRatio||1)}
 function LOWG(){return typeof save!=='undefined'&&save.opt&&!!save.opt.lowg}
-function fit(){dpr=wantDpr();cv.width=CW*dpr;cv.height=CH*dpr;SK={}}
-function layer(k,fn,w=CW,h=CH){if(!SK[k]){const o=document.createElement('canvas');o.width=Math.round(w*dpr);o.height=Math.round(h*dpr);const c=o.getContext('2d');c.scale(dpr,dpr);fn(c,w,h);SK[k]=o}return SK[k]}
+function fit(){dpr=wantDpr();cv.width=CW*dpr;cv.height=CH*dpr;for(const q in SK)skFree(q);SKP=0}
+const SKB=22e6;let SKP=0;function skFree(k){const o=SK[k];if(!o)return;SKP-=o.width*o.height;o.width=o.height=0;delete SK[k]}
+function layer(k,fn,w=CW,h=CH){let o=SK[k];if(o){delete SK[k];SK[k]=o;return o}
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);for(const q in SK){if(SKP+W*H<=SKB)break;skFree(q)}
+ o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.scale(dpr,dpr);fn(c,w,h);SK[k]=o;SKP+=W*H;return o}
 function para(k,fn,sp,cam,y=0,h=CH){const W=1920,img=layer(k,fn,W,h);let ox=-((cam*sp)%W);if(ox>0)ox-=W;ctx.drawImage(img,ox,y,W,h);ctx.drawImage(img,ox+W,y,W,h)}
 function sky(c,W,H,st){const g=c.createLinearGradient(0,0,0,H);st.forEach(([p,k])=>g.addColorStop(p,k));c.fillStyle=g;c.fillRect(0,0,W,H)}
 function glow(c,x,y,r,k){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
