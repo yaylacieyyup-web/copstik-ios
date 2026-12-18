@@ -56,35 +56,47 @@ jobs:
           mkdir -p ~/private_keys
           printf '%s\n' "$KEY_P8" > ~/private_keys/AuthKey_${KEY_ID}.p8
 
-      - name: Arşivle (imzalı)
+      - name: Geçici dağıtım imzası hazırla
         if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          python3 -m pip install -q --break-system-packages pyjwt cryptography requests || python3 -m pip install -q pyjwt cryptography requests
+          KEY_PATH=~/private_keys/AuthKey_${KEY_ID}.p8 python3 scripts/asc_sign.py setup
+
+      - name: Arşivle (imzalı)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
           BUILD=$(( 100 + ${{ github.run_number }} ))
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive archive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            PROVISIONING_PROFILE_SPECIFIER="" CURRENT_PROJECT_VERSION=$BUILD | tail -60
+            CURRENT_PROJECT_VERSION=$BUILD OTHER_CODE_SIGN_FLAGS="--keychain $SIGN_KEYCHAIN" | tail -60
           test ${PIPESTATUS[0]} -eq 0 || exit 1
-          echo "Gömülü yetkiler:"; codesign -d --entitlements - build/App.xcarchive/Products/Applications/App.app 2>&1 | tail -20
+          echo "Gömülü yetkiler:"; codesign -d --entitlements - build/App.xcarchive/Products/Applications/App.app 2>&1 | tail -12
 
       - name: TestFlight'a yükle
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          /usr/libexec/PlistBuddy -c "Add :teamID string $TEAM_ID" ExportOptions.plist
           xcodebuild -exportArchive -archivePath build/App.xcarchive \
             -exportOptionsPlist ExportOptions.plist -exportPath build/out \
-            -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_${KEY_ID}.p8 \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" | tail -60
           exit ${PIPESTATUS[0]}
+
+      - name: Geçici imzayı sil
+        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          test -f ~/private_keys/AuthKey_${KEY_ID}.p8 || exit 0
+          KEY_PATH=~/private_keys/AuthKey_${KEY_ID}.p8 python3 scripts/asc_sign.py cleanup
 
       - name: Anahtarı sil
         if: ${{ always() }}
