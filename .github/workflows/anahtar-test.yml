@@ -32,6 +32,12 @@ jobs:
               for inc in b.get('included',[]):
                 if inc['type']=='buildBetaDetails':print('BETA',inc['id'][:8],inc['attributes'].get('internalBuildState'))
               g=requests.get('https://api.appstoreconnect.apple.com/v1/betaGroups?limit=10',headers=H).json()
+              g=requests.get('https://api.appstoreconnect.apple.com/v1/betaGroups?limit=10',headers=H).json()
+              bl=b.get('data',[])
+              gid=[x['id'] for x in g.get('data',[]) if x['attributes'].get('isInternalGroup')]
+              for x in bl:
+                if x['attributes'].get('processingState')=='VALID' and not (x.get('relationships',{}).get('betaGroups',{}).get('data') or []) and gid:
+                  rr=requests.post('https://api.appstoreconnect.apple.com/v1/betaGroups/%s/relationships/builds'%gid[0],headers=H,json={'data':[{'type':'builds','id':x['id']}]});print('EKLENDI',x['attributes']['version'],rr.status_code)
               for x in g.get('data',[]):print('GRUP',x['attributes'].get('name'),'ic' if x['attributes'].get('isInternalGroup') else 'dis','otomatik:',x['attributes'].get('hasAccessToAllBuilds'))
             else: print(r.json().get('errors',[{}])[0].get('detail'))
           except Exception as e: print('Anahtar okunamadi:',type(e).__name__)
