@@ -3227,7 +3227,7 @@ function closePanel(){setUI('menu');sfx('tick');$('mPlay').focus({preventScroll:
 const fsOK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function lockL(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
-function goFS(on){try{const d=document.documentElement;if(on&&!isFS()){const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});r&&r.then&&r.then(lockL,()=>{})}else if(on){lockL()}else if(!on&&isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
+function goFS(on){if(window.IOSAPP||IOSW)return;try{const d=document.documentElement;if(on&&!isFS()){const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});r&&r.then&&r.then(lockL,()=>{})}else if(on){lockL()}else if(!on&&isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
 const iosTip=()=>{if(window.IOSAPP)return false;let top=true;try{top=window.top===window}catch(e){top=false}const st=navigator.standalone||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;return !window.PORTAL&&top&&!st&&/iPhone|iPod|iPad/.test(navigator.userAgent)};
 function fsSync(){$('bFs2').setAttribute('aria-pressed',isFS());if(!fsOK()||window.IOSAPP){$('rowFs').hidden=true;$('bFs').hidden=!iosTip()}layout()}
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
