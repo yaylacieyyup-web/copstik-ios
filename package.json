@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
     "@capacitor/core": "8.7.1",
     "@capacitor/ios": "8.7.1",
     "@capgo/capacitor-social-login": "8.7.13"

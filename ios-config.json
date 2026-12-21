@@ -1,4 +1,7 @@
 {
   "bundleId": "com.yaylacigames.copstik",
-  "iosClientId": ""
+  "iosClientId": "",
+  "admobAppId": "",
+  "admobRewardedId": "",
+  "version": "1.1"
 }
