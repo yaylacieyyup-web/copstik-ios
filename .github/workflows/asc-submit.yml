@@ -1,0 +1,28 @@
+name: App Store'a gönder
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: "Sürüm", required: true, default: "1.2"}
+      build: {description: "Build numarası", required: true, default: "133"}
+      release_pending: {description: "Bekleyen eski sürümü önce yayına al", type: boolean, default: true}
+      submit: {description: "İncelemeye gönder", type: boolean, default: true}
+      whats_new_tr: {description: "Yenilikler (TR)", default: "Her turda daha çeşitli oyunlar: artık aynı oyunlar tekrar tekrar gelmiyor."}
+      whats_new_en: {description: "Yenilikler (EN)", default: "More variety in every run: the same games no longer keep coming back."}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/asc_submit.py
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUNDLE: com.yaylacigames.copstik
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          RELEASE_PENDING: ${{ inputs.release_pending }}
+          SUBMIT: ${{ inputs.submit }}
+          WHATS_NEW_TR: ${{ inputs.whats_new_tr }}
+          WHATS_NEW_EN: ${{ inputs.whats_new_en }}
