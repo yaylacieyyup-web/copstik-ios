@@ -2126,10 +2126,11 @@ function ovPrimary(){if($('ov').hidden||performance.now()-ovAt<450)return false;
 const ovHide=()=>{$('ov').hidden=true;cv.focus&&cv.focus()};
 const starHTML=s=>`<div class="stars">${[0,1,2].map(i=>`<b class="${i<s?'on':''}" style="animation-delay:${.15+i*.2}s">★</b>`).join('')}</div>`;
 let bossDone=0,bossWon=0,endBag=[],tutNext=null,outSeen=0,slowT=0,flashT=0,flashC='#fff',newRec=0;
-function freshOrder(){const L=save.last||{},pc=save.pc||0;return KEYS.map(k=>({k,s:(L[k]==null?999:pc-L[k])+Math.random()*6})).sort((a,b)=>b.s-a.s).map(x=>x.k)}
+function freshOrder(){const L=save.last||{},O=save.off||{},pc=save.pc||0;return KEYS.map(k=>{const t=Math.max(L[k]==null?-1e9:L[k],O[k]==null?-1e9:O[k]);return{k,s:(t<-1e8?999:pc-t)+Math.random()*6}}).sort((a,b)=>b.s-a.s).map(x=>x.k)}
 function markPlayed(k){if(mode==='daily'||mode==='tut'||mode==='vs'||!G[k]||k==='boss')return;save.pc=(save.pc||0)+1;(save.last||(save.last={}))[k]=save.pc}
 const TOP=['tower','hoop','keeper','duel','roof','sumo'];
-function pickOrder(){if((save.runs||0)<2){const t=shuffle(TOP.filter(k=>k!=='tower'&&G[k])),rest=shuffle(freshOrder().filter(k=>!TOP.includes(k)).slice(0,RUN));return['tower',...t,...rest].slice(0,RUN)}return shuffle(freshOrder().slice(0,RUN))}
+function pickOrder(){save.rs=(save.rs||0)+1;const o=pickOrder0(),O=save.off||(save.off={}),pc=save.pc||0;o.forEach(k=>O[k]=pc);store();return o}
+function pickOrder0(){if((save.runs||0)<2&&save.rs<=2&&(save.pc||0)<20){const t=shuffle(TOP.filter(k=>k!=='tower'&&G[k])),rest=shuffle(freshOrder().filter(k=>!TOP.includes(k)).slice(0,RUN));return['tower',...t,...rest].slice(0,RUN)}return shuffle(freshOrder().slice(0,RUN))}
 function startRun(){adDbl=0;adRev=0;bossDone=0;bossWon=0;idx=0;res=[];hearts=runDif().h;lost=0;gained=0;chips();reveal()}
 function newRun(daily){if(!save.tut&&!daily){startTut(()=>newRun(false));return}setUI('game');mode=daily?'daily':'run';if(daily){const r=seeded('copstik'+today()),a=KEYS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order=a.slice(0,RUN)}else order=pickOrder();startRun()}
 function newEndless(){if(!save.tut){startTut(newEndless);return}setUI('game');mode='endless';order=[];endBag=[];order.push(nextEnd());startRun()}
