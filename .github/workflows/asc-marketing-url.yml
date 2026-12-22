@@ -1,0 +1,18 @@
+name: App Store site adresi
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Marketing URL", required: true, default: "https://yaylacieyyup-web.github.io/copstik/"}
+jobs:
+  url:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyjwt cryptography requests
+      - run: python3 scripts/asc_marketing_url.py
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUNDLE: com.yaylacigames.copstik
+          MARKETING_URL: ${{ inputs.url }}
