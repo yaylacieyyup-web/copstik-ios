@@ -5,6 +5,7 @@ KEY_ID, ISSUER, P8 = os.environ["KEY_ID"], os.environ["ISSUER_ID"], os.environ["
 BUNDLE, VER, BUILD = os.environ["BUNDLE"], os.environ["VERSION"], os.environ["BUILD"]
 RELEASE_PENDING = os.environ.get("RELEASE_PENDING") == "true"
 SUBMIT = os.environ.get("SUBMIT") == "true"
+MURL = os.environ.get("MARKETING_URL", "")
 WN_TR, WN_EN = os.environ["WHATS_NEW_TR"], os.environ["WHATS_NEW_EN"]
 API = "https://api.appstoreconnect.apple.com/v1"
 
@@ -74,8 +75,8 @@ print("Build bağlandı:", BUILD)
 # 4) Yenilikler
 for loc in req("GET", f"/appStoreVersions/{VID}/appStoreVersionLocalizations")["data"]:
     l = loc["attributes"]["locale"]; wn = WN_TR if l.startswith("tr") else WN_EN
-    req("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": wn}}})
-    print("Yenilikler yazıldı:", l)
+    req("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": wn, **({"marketingUrl": MURL} if MURL else {})}}})
+    print("Yenilikler yazıldı:", l, "| site:", MURL or "-")
 
 if not SUBMIT:
     print("Gönderim kapalı; hazır bırakıldı."); sys.exit(0)

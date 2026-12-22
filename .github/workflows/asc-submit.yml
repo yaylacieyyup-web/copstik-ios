@@ -8,6 +8,7 @@ on:
       submit: {description: "İncelemeye gönder", type: boolean, default: true}
       whats_new_tr: {description: "Yenilikler (TR)", default: "Her turda daha çeşitli oyunlar: artık aynı oyunlar tekrar tekrar gelmiyor."}
       whats_new_en: {description: "Yenilikler (EN)", default: "More variety in every run: the same games no longer keep coming back."}
+      marketing_url: {description: "Marketing URL (app-ads.txt için gerekli)", default: "https://yaylacieyyup-web.github.io/copstik/"}
 jobs:
   submit:
     runs-on: ubuntu-latest
@@ -24,5 +25,6 @@ jobs:
           BUILD: ${{ inputs.build }}
           RELEASE_PENDING: ${{ inputs.release_pending }}
           SUBMIT: ${{ inputs.submit }}
+          MARKETING_URL: ${{ inputs.marketing_url }}
           WHATS_NEW_TR: ${{ inputs.whats_new_tr }}
           WHATS_NEW_EN: ${{ inputs.whats_new_en }}
