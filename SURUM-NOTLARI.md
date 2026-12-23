@@ -1,6 +1,9 @@
 # Sürüm notları
 
-## 1.3
+## 1.4 (hazır, gönderim için onay bekliyor)
+- Can göstergesi düzeltildi; reklam düğmesi reklam sonradan yüklenirse de çıkıyor; yüklü reklam 50 dakikada bir yenileniyor.
+
+## 1.3 (yayında, build 136)
 - App Store Marketing URL eklendi (AdMob app-ads.txt doğrulaması için). Oyunda değişiklik yok.
 
 ## 1.2 (yayında, build 133)

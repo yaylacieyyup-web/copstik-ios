@@ -5,9 +5,9 @@
   if(!A){window.ADS={ok:function(){return false},show:function(){return Promise.resolve(false)}};return}
   var cfg=window.ADCFG||{},TEST='ca-app-pub-3940256099942544/1712485313';
   var unit=cfg.rewardedId||TEST,testing=!cfg.rewardedId;
-  var ready=false,loading=false,inited=false,npa=true,showing=false;
+  var ready=false,loading=false,inited=false,npa=true,showing=false,old=0; // yüklü reklam ~1 saatte eskir, 50 dakikada bir yenilenir
   function load(){if(!inited||ready||loading)return;loading=true;
-    A.prepareRewardVideoAd({adId:unit,isTesting:testing,npa:npa}).then(function(){ready=true;loading=false;document.dispatchEvent(new Event('adready'))},function(){loading=false;setTimeout(load,30000)})}
+    A.prepareRewardVideoAd({adId:unit,isTesting:testing,npa:npa}).then(function(){ready=true;loading=false;clearTimeout(old);old=setTimeout(function(){if(!showing){ready=false;load()}},50*60000);document.dispatchEvent(new Event('adready'))},function(){loading=false;setTimeout(load,30000)})}
   function init(){
     Promise.resolve().then(function(){return A.requestConsentInfo().catch(function(){return null})})
     .then(function(ci){if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED')return A.showConsentForm().catch(function(){})})
