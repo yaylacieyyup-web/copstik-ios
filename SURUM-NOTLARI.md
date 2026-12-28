@@ -1,6 +1,6 @@
 # Sürüm notları
 
-## 1.5 (hazır, gönderim için onay bekliyor)
+## 1.5 (Apple incelemesinde, build 139)
 - App Store'da yeni sürüm varsa açılışta "Yeni sürüm hazır" penceresi (ilk kez 1.6 çıkınca görünür).
 
 ## 1.4 (yayında, build 137)
