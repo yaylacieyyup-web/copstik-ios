@@ -4,7 +4,7 @@
   "admobAppId": "ca-app-pub-6387981921287364~3595324446",
   "admobRewardedId": "ca-app-pub-6387981921287364/3797495269",
   "version": "1.6",
-  "adTani": true,
+  "adTani": false,
   "appStoreId": "6849241570",
   "guncelleRenk": "#b0307a"
 }

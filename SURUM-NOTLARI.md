@@ -1,7 +1,8 @@
 # Sürüm notları
 
 ## 1.6 (TestFlight, incelemeye gönderilmedi)
-- UYARI: `ios-config.json` içinde `adTani: true` olan derleme (build 141) yalnızca deneme içindir, reklam gelmeyince tanı kutusu gösterir. Mağazaya göndermeden önce `false` yapılıp yeniden derlenmeli.
+- Reklam tanı kutusu `ios-config.json` içindeki `adTani` ile açılır (build 141'de açıktı, build 142'de kapalı). Mağazaya giden derlemede `false` olmalı.
+- AdMob'daki "Account not approved yet" hatasının nedeni hesabın kimlik doğrulamasıydı, 28 Aralık 2026'da tamamlandı.
 - Reklam başlatma adımlarından biri yanıtsız kalırsa artık beklemeden devam ediyor (AdMob'da 7 günde 0 istek göründüğü için).
 - Can bitince "Reklam izle: canını geri al" düğmesi reklam yüklenmemiş olsa da görünür. Basınca reklam en çok 7 saniye beklenir; gelmezse can bedava verilir (turda bir kez).
 - Değişiklik yalnızca uygulamada: `src/ads.js` ve `www/index.html` içindeki `adLife`. Web sitesinde reklam olmadığı için orada yok; `www/` siteden yeniden üretilirse bu parça taşınmalı.
