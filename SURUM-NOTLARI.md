@@ -1,6 +1,9 @@
 # Sürüm notları
 
-## 1.4 (incelemede (build 137))
+## 1.5 (hazır, gönderim için onay bekliyor)
+- App Store'da yeni sürüm varsa açılışta "Yeni sürüm hazır" penceresi (ilk kez 1.6 çıkınca görünür).
+
+## 1.4 (yayında, build 137)
 - Can göstergesi düzeltildi; reklam düğmesi reklam sonradan yüklenirse de çıkıyor; yüklü reklam 50 dakikada bir yenileniyor.
 
 ## 1.3 (yayında, build 136)

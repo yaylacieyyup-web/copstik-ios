@@ -57,4 +57,21 @@ sp = os.path.join(app, 'Assets.xcassets', 'Splash.imageset')
 for f in os.listdir(sp):
     if f.endswith('.png'):
         shutil.copy(os.path.join(R, 'res', 'splash-2732.png'), os.path.join(sp, f))
+# Yeni sürüm penceresi: sürüm ve App Store kimliğiyle doldurulup her sayfanın sonuna eklenir
+pub = os.path.join(app, 'public')
+assert re.fullmatch(r'\d+(\.\d+)*', cfg['version']) and re.fullmatch(r'\d+', cfg['appStoreId']) and re.fullmatch(r'#[0-9a-f]{6}', cfg['guncelleRenk'])
+if os.path.isdir(pub):
+    g = open(os.path.join(R, 'src', 'guncelle.js'), encoding='utf-8').read()
+    for a, b in (("'__SURUM__'", cfg['version']), ("'__APPID__'", cfg['appStoreId']), ("'__RENK__'", cfg['guncelleRenk'])):
+        assert g.count(a) == 1, a
+        g = g.replace(a, "'%s'" % b)
+    open(os.path.join(pub, 'guncelle.js'), 'w', encoding='utf-8').write(g)
+    for f in os.listdir(pub):
+        if f.endswith('.html'):
+            h = open(os.path.join(pub, f), encoding='utf-8').read()
+            if 'src="guncelle.js"' not in h:
+                i = h.rfind('</body>'); assert i > 0, f
+                h = h[:i] + '<script src="guncelle.js"></script>\n' + h[i:]
+                open(os.path.join(pub, f), 'w', encoding='utf-8').write(h)
+    print('Yeni sürüm penceresi eklendi ·', cfg['version'])
 print('iOS ayarları uygulandı · Google girişi:', 'açık' if cid else 'kapalı (iosClientId boş)', '· AdMob:', 'test' if aid.startswith('ca-app-pub-3940256099942544') else 'gerçek')
