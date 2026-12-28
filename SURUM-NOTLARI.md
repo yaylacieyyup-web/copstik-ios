@@ -1,6 +1,6 @@
 # Sürüm notları
 
-## 1.4 (hazır, gönderim için onay bekliyor)
+## 1.4 (incelemede (build 137))
 - Can göstergesi düzeltildi; reklam düğmesi reklam sonradan yüklenirse de çıkıyor; yüklü reklam 50 dakikada bir yenileniyor.
 
 ## 1.3 (yayında, build 136)
