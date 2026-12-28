@@ -1,6 +1,6 @@
 # Sürüm notları
 
-## 1.6 (hazırlanıyor)
+## 1.6 (TestFlight, build 140; incelemeye gönderilmedi)
 - Can bitince "Reklam izle: canını geri al" düğmesi reklam yüklenmemiş olsa da görünür. Basınca reklam en çok 7 saniye beklenir; gelmezse can bedava verilir (turda bir kez).
 - Değişiklik yalnızca uygulamada: `src/ads.js` ve `www/index.html` içindeki `adLife`. Web sitesinde reklam olmadığı için orada yok; `www/` siteden yeniden üretilirse bu parça taşınmalı.
 
