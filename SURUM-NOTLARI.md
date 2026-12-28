@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 1.6 (hazırlanıyor)
+- Can bitince "Reklam izle: canını geri al" düğmesi reklam yüklenmemiş olsa da görünür. Basınca reklam en çok 7 saniye beklenir; gelmezse can bedava verilir (turda bir kez).
+- Değişiklik yalnızca uygulamada: `src/ads.js` ve `www/index.html` içindeki `adLife`. Web sitesinde reklam olmadığı için orada yok; `www/` siteden yeniden üretilirse bu parça taşınmalı.
+
 ## 1.5 (Apple incelemesinde, build 139)
 - App Store'da yeni sürüm varsa açılışta "Yeni sürüm hazır" penceresi (ilk kez 1.6 çıkınca görünür).
 
