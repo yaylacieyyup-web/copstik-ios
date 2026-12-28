@@ -1,0 +1,17 @@
+name: App Store durumu
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  durum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/asc_durum.py
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUNDLE: com.yaylacigames.copstik
