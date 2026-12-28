@@ -2114,7 +2114,7 @@ function adRun(cb){if(adBusy)return;if(!adOK()){toast('Reklam şu an hazır değ
   if(ok){if(b&&b.isConnected)b.remove();cb()}else toast('Reklam tamamlanmadı, ödül verilmedi.')})}
 /* can geri alma: düğme hep görünür; reklam birkaç saniye beklenir, hiç gelmezse can bedava verilir (turda bir kez) */
 function adLife(cb){if(adBusy)return;const b=ovBtn,yaz=b.textContent,var_=()=>b.isConnected&&!$('ov').hidden;adBusy=1;b.disabled=true;b.textContent='Reklam hazırlanıyor…';
- const bedava=()=>{b.remove();cb('Reklam bulunamadı, bu can bizden! Tekrar dene.')},geri=()=>{b.disabled=false;b.textContent=yaz};
+ const bedava=()=>{b.remove();cb('Reklam bulunamadı, bu can bizden! Tekrar dene.');window.ADS.tani()},geri=()=>{b.disabled=false;b.textContent=yaz};
  window.ADS.wait(7000).then(ok=>{if(!var_()){adBusy=0;return}
   if(!ok){adBusy=0;return bedava()}
   try{if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}catch(e){}

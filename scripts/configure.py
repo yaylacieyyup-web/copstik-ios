@@ -61,6 +61,14 @@ for f in os.listdir(sp):
 pub = os.path.join(app, 'public')
 assert re.fullmatch(r'\d+(\.\d+)*', cfg['version']) and re.fullmatch(r'\d+', cfg['appStoreId']) and re.fullmatch(r'#[0-9a-f]{6}', cfg['guncelleRenk'])
 if os.path.isdir(pub):
+    # deneme derlemesi: reklam gelmezse nedenini ekrana yazar. Mağazaya giden derlemede adTani false olmalı
+    ip = os.path.join(pub, 'index.html')
+    h = open(ip, encoding='utf-8').read()
+    if cfg.get('adTani') and 'ADCFG.tani' not in h:
+        t = '<script src="ads.js"></script>'
+        assert h.count(t) == 1
+        open(ip, 'w', encoding='utf-8').write(h.replace(t, "<script>ADCFG.tani=true;ADCFG.surum='%s'</script>\n%s" % (cfg['version'], t)))
+        print('DİKKAT: reklam tanısı açık, bu derleme mağazaya gönderilmez')
     g = open(os.path.join(R, 'src', 'guncelle.js'), encoding='utf-8').read()
     for a, b in (("'__SURUM__'", cfg['version']), ("'__APPID__'", cfg['appStoreId']), ("'__RENK__'", cfg['guncelleRenk'])):
         assert g.count(a) == 1, a
